@@ -16,14 +16,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.migugalma.tiendacocina.dto.ProductoRequestDTO;
-import com.migugalma.tiendacocina.dto.ProductoResponseDTO;
+// import com.migugalma.tiendacocina.dto.ProductoRequestDTO;
+// import com.migugalma.tiendacocina.dto.ProductoResponseDTO;
 import com.migugalma.tiendacocina.model.Producto;
 import com.migugalma.tiendacocina.service.ProductoService;
 
 @RestController
 @RequestMapping("/producto")
-
 public class ProductoController {
      
     private final ProductoService productoService;

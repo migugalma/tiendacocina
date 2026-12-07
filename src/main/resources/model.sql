@@ -79,27 +79,27 @@ ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `model`.`lineaCompra`
+-- Table `model`.`LineaCompra`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `model`.`lineaCompra` ;
+DROP TABLE IF EXISTS `model`.`LineaCompra` ;
 
-CREATE TABLE IF NOT EXISTS `model`.`lineaCompra` (
-  `idlineaCompra` INT NOT NULL AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS `model`.`LineaCompra` (
+  `idLineaCompra` INT NOT NULL AUTO_INCREMENT,
   `idCompra` INT NULL,
   `idProducto` INT NULL,
   `cantidad` INT NULL,
   `subtotal` DOUBLE NULL,
-  PRIMARY KEY (`idlineaCompra`),
-  UNIQUE INDEX `idlineaCompra_UNIQUE` (`idlineaCompra` ASC) VISIBLE)
+  PRIMARY KEY (`idLineaCompra`),
+  UNIQUE INDEX `idLineaCompra_UNIQUE` (`idLineaCompra` ASC) VISIBLE)
 ENGINE = InnoDB;
 
 
 -- -----------------------------------------------------
--- Table `model`.`lineaVenta`
+-- Table `model`.`LineaVenta`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `model`.`lineaVenta` ;
+DROP TABLE IF EXISTS `model`.`LineaVenta` ;
 
-CREATE TABLE IF NOT EXISTS `model`.`lineaVenta` (
+CREATE TABLE IF NOT EXISTS `model`.`LineaVenta` (
   `idLineaVenta` INT NOT NULL AUTO_INCREMENT,
   `idVenta` INT NOT NULL,
   `idProducto` INT NOT NULL,

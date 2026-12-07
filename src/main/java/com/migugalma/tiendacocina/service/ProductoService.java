@@ -28,9 +28,17 @@ public class ProductoService{
     }
 
     // (1) POST de nuevo producto
-    public Producto guardar(Producto producto){
-        producto.setIdProducto(0);
-        return productoRepository.save(producto);
+    public Producto guardar(Producto pto){
+     
+        //Se completa validando los datos
+        Validador.validarCategoria(pto.getIdCategoria);
+        Validador.validarNombre(pto.getNombre);
+        Validador.validarMarca(pto.getMarca);
+        Validador.validarPrecio(pto.getPrecio);
+        Validador.validarCosto(pto.getCosto);
+        Validador.validarStock(pto.getStock);
+
+        return repository.save(pto);
     }
 
     // (2) GET de todos los productos
@@ -50,11 +58,9 @@ public class ProductoService{
     public Producto modificar(int idProducto, Producto datos) {
         Producto pto = obtenerPorId(idProducto);
         
-        // Primero valida todos los datos
-
         Validador.validarCategoria(datos.getIdCategoria);
         Validador.validarNombre(datos.getNombre);
-        Validador.validarMarca(datos.getMarca)
+        Validador.validarMarca(datos.getMarca);
         Validador.validarPrecio(datos.getPrecio);
         Validador.validarCosto(datos.getCosto);
         Validador.validarStock(datos.getStock);
@@ -71,5 +77,9 @@ public class ProductoService{
         return repository.save(pto);
     }
 
+    public void eliminar (int idProducto) {
+        Producto pto = obtenerPorId(idProducto);
+        repository.delete(pto);
+    }
 
 }

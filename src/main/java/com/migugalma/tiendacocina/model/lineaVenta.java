@@ -19,10 +19,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 
-//Creacion de la clase lineaVenta
+//Creacion de la clase LineaVenta
 //Este despues de mostrara en el JSON desde un Array
 
-public class lineaVenta {
+public class LineaVenta {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -51,4 +51,10 @@ public class Validador {
             throw new IllegalArgumentException("El stock no puede ser negativo.");
         }
     }
+
+    public static void validarCantidad(int cantidad) {
+        if (cantidad < 0) {
+            throw new IllegalArgumentException("La cantidad no puede ser negativa. ")
+        }
+    }
 }
