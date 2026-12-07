@@ -14,6 +14,7 @@ import com.migugalma.tiendacocina.model.Venta;
 import com.migugalma.tiendacocina.repository.LineaVentaRepository;
 import com.migugalma.tiendacocina.repository.ProductoRepository;
 import com.migugalma.tiendacocina.repository.VentaRepository;
+import com.migugalma.tiendacocina.util.ValidadorVenta;
 
 @Service
 @Transactional(readOnly = true)
@@ -22,14 +23,17 @@ public class VentaService {
     private final VentaRepository ventaRepository;
     private final LineaVentaRepository lineaVentaRepository;
     private final ProductoRepository productoRepository;
+    private final ValidadorVenta validadorVenta;
 
     public VentaService(
             VentaRepository ventaRepository,
             LineaVentaRepository lineaVentaRepository,
-            ProductoRepository productoRepository) {
+            ProductoRepository productoRepository,
+            ValidadorVenta validadorVenta) {
         this.ventaRepository = ventaRepository;
         this.lineaVentaRepository = lineaVentaRepository;
         this.productoRepository = productoRepository;
+        this.validadorVenta = validadorVenta;
     }
 
     public List<Venta> listarTodas() {
@@ -48,28 +52,16 @@ public class VentaService {
 
     @Transactional
     public Venta registrarVenta(VentaRequest request) {
-        if (request == null || request.venta() == null) {
-            throw new IllegalArgumentException("Los datos de la venta son obligatorios");
-        }
-        if (request.lineas() == null || request.lineas().isEmpty()) {
-            throw new IllegalArgumentException("La venta debe tener al menos una línea de producto");
-        }
+        validadorVenta.validarSolicitud(request);
 
         // 1. Validar productos y stock antes de guardar cambios
         List<Producto> productosAValidar = new ArrayList<>();
         for (LineaVenta linea : request.lineas()) {
-            if (linea.getCantidad() <= 0) {
-                throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
-            }
+            validadorVenta.validarLinea(linea);
 
-            Producto producto = productoRepository.findById(linea.getIdProducto())
-                    .orElseThrow(() -> new NoSuchElementException(
-                            "Producto no encontrado con id: " + linea.getIdProducto()));
-
-            if (producto.getStock() < linea.getCantidad()) {
-                throw new IllegalStateException(
-                        "Stock insuficiente para el producto: " + producto.getNombre());
-            }
+            Producto producto = productoRepository.findById(linea.getIdProducto()).orElse(null);
+            validadorVenta.validarProducto(producto, linea.getIdProducto());
+            validadorVenta.validarStock(producto, linea.getCantidad());
 
             productosAValidar.add(producto);
         }

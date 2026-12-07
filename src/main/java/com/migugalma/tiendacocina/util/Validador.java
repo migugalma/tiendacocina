@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 import com.migugalma.tiendacocina.exception;
 
+
 public class Validador {
 
     public static void validarCategoria(int idCategoria) {
@@ -21,7 +22,7 @@ public class Validador {
 
     public static void validarMarca(String marca) {
         if (marca == null || nombre.trim().isEmpty() {
-            throw new IllegalArgumentException("La marca no puede estar vacia.")
+            throw new IllegalArgumentException("La marca no puede estar vacia.");
         })
     }
 
