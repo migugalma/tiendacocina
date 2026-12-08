@@ -32,4 +32,13 @@ public class ValidadorCompra {
         }
     }
 
+    public void validarStock(Producto producto, int cantidad) {
+    if (producto == null) {
+        throw new IllegalArgumentException("El producto no puede ser nulo");
+    }
+    if (producto.getStock() + cantidad < 0) {
+        throw new IllegalStateException(
+                "Stock inválido para el producto: " + producto.getNombre());
+    }
+}
 }

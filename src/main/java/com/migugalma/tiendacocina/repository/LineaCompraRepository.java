@@ -10,7 +10,7 @@ import com.migugalma.tiendacocina.model.LineaCompra;
 @Repository
 public interface LineaCompraRepository extends JpaRepository<LineaCompra, Integer> {
 
-    List<LineaVenta> findByIdCompra(int idCompra);
+    List<LineaCompra> findByIdCompra(int idCompra);
 
     boolean existsByIdProducto(int idProducto);
 }

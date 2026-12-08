@@ -46,7 +46,7 @@ public class VentaService {
     }
 
     public List<LineaVenta> obtenerLineasPorVenta(int idVenta) {
-        obtenerPorId(idVenta); // Valida que la venta exista
+        obtenerPorId(idVenta);
         return lineaVentaRepository.findByIdVenta(idVenta);
     }
 

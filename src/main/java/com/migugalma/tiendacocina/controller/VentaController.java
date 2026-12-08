@@ -26,7 +26,7 @@ public class VentaController {
         this.ventaService = ventaService;
     }
 
-    //(1) Registra una venta y la lista de sus productos
+    // (1) Registra una venta y la lista de sus productos
     @PostMapping
     public ResponseEntity<Venta> crear(@RequestBody VentaRequest request) {
         Venta creada = ventaService.registrarVenta(request);
@@ -39,13 +39,13 @@ public class VentaController {
         return ResponseEntity.ok(ventaService.listarTodas());
     }
 
-    // (3) Busca una venta en particular
+    // (3) Busca una venta por id
     @GetMapping("/{id}")
     public ResponseEntity<Venta> obtenerPorId(@PathVariable int id) {
         return ResponseEntity.ok(ventaService.obtenerPorId(id));
     }
 
-    // (4) Busca una venta con el detalle
+    // (4) Busca el detalle (líneas) de una venta
     @GetMapping("/{id}/lineas")
     public ResponseEntity<List<LineaVenta>> obtenerLineas(@PathVariable int id) {
         return ResponseEntity.ok(ventaService.obtenerLineasPorVenta(id));

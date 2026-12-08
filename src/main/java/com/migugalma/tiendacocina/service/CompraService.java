@@ -8,40 +8,40 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.migugalma.tiendacocina.dto.CompraRequest;
+import com.migugalma.tiendacocina.model.Compra;
 import com.migugalma.tiendacocina.model.LineaCompra;
 import com.migugalma.tiendacocina.model.Producto;
-import com.migugalma.tiendacocina.model.Compra;
+import com.migugalma.tiendacocina.repository.CompraRepository;
 import com.migugalma.tiendacocina.repository.LineaCompraRepository;
 import com.migugalma.tiendacocina.repository.ProductoRepository;
-import com.migugalma.tiendacocina.repository.CompraRepository;
 import com.migugalma.tiendacocina.util.ValidadorCompra;
 
 @Service
 @Transactional(readOnly = true)
 public class CompraService {
 
-    private final CompraRepository CompraRepository;
+    private final CompraRepository compraRepository;
     private final LineaCompraRepository lineaCompraRepository;
     private final ProductoRepository productoRepository;
     private final ValidadorCompra validadorCompra;
 
     public CompraService(
-            CompraRepository CompraRepository,
+            CompraRepository compraRepository,
             LineaCompraRepository lineaCompraRepository,
             ProductoRepository productoRepository,
             ValidadorCompra validadorCompra) {
-        this.CompraRepository = CompraRepository;
+        this.compraRepository = compraRepository;
         this.lineaCompraRepository = lineaCompraRepository;
         this.productoRepository = productoRepository;
         this.validadorCompra = validadorCompra;
     }
 
     public List<Compra> listarTodas() {
-        return CompraRepository.findAll();
+        return compraRepository.findAll();
     }
 
     public Compra obtenerPorId(int idCompra) {
-        return CompraRepository.findById(idCompra)
+        return compraRepository.findById(idCompra)
                 .orElseThrow(() -> new NoSuchElementException("Compra no encontrada con id: " + idCompra));
     }
 
@@ -66,33 +66,33 @@ public class CompraService {
             productosAValidar.add(producto);
         }
 
-        // Guardar la cabecera de Compra con importe inicial 0
-        Compra Compra = request.Compra();
-        Compra.setIdCompra(0);
-        Compra.setPrecioTotal(0);
-        Compra CompraGuardada = CompraRepository.save(Compra);
+        // 2. Guardar la cabecera de Compra con costo inicial 0
+        Compra compra = request.compra();
+        compra.setIdCompra(0);
+        compra.setCostoTotal(0);
+        Compra compraGuardada = compraRepository.save(compra);
 
-        // 3. Guardar cada LineaCompra, calcular subtotales y descontar stock
+        // 3. Guardar cada LineaCompra, calcular subtotales y sumar stock
         double totalCompra = 0;
 
         for (int i = 0; i < request.lineas().size(); i++) {
             LineaCompra linea = request.lineas().get(i);
             Producto producto = productosAValidar.get(i);
 
-            double subtotal = producto.getPrecio() * linea.getCantidad();
+            double subtotal = producto.getCosto() * linea.getCantidad();
             totalCompra += subtotal;
 
             producto.setStock(producto.getStock() + linea.getCantidad());
             productoRepository.save(producto);
 
             linea.setIdLineaCompra(0);
-            linea.setIdCompra(CompraGuardada.getIdCompra());
+            linea.setIdCompra(compraGuardada.getIdCompra());
             linea.setSubtotal(subtotal);
             lineaCompraRepository.save(linea);
         }
 
-        // 4. Actualizar y guardar el precioTotal final de la Compra
-        CompraGuardada.setPrecioTotal(totalCompra);
-        return CompraRepository.save(CompraGuardada);
+        // 4. Actualizar y guardar el costoTotal final de la Compra
+        compraGuardada.setCostoTotal(totalCompra);
+        return compraRepository.save(compraGuardada);
     }
 }
